@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<title>Amnistia Internacional Portugal — Site Map V2</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0efec;
+    color: #1a1a1a;
+    min-width: 1100px;
+    padding: 40px 36px 80px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .doc-title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .doc-subtitle { font-size: 13px; color: #6a6a6a; margin: 0 0 18px; }
+
+  /* Legend */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+    background: #fff; border: 1px solid #dddcd5; border-radius: 6px;
+    padding: 12px 16px; margin: 0 0 14px;
+  }
+  .legend .item { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .legend-note { font-size: 11px; color: #6a6a6a; }
+
+  /* Root + connector */
+  .root-card {
+    background: #fff; border: 1px solid #dddcd5; border-radius: 6px;
+    padding: 14px 18px; max-width: 360px; margin: 6px 0 0;
+  }
+  .root-card .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; font-weight: 600; }
+  .root-card .name { font-size: 14px; font-weight: 700; margin-top: 3px; }
+  .root-card .url { font-size: 11px; color: #6a6a6a; margin-top: 2px; }
+  .vconn { width: 2px; height: 22px; background: #c9c8c1; margin: 0 0 0 60px; }
+
+  /* Section row */
+  .section {
+    background: #fff; border: 1px solid #dddcd5; border-radius: 6px;
+    margin: 0 0 16px; position: relative; overflow: hidden;
+  }
+  .section .accent {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .section .topbar { height: 3px; }
+  .section-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px 12px 22px;
+    border-bottom: 1px solid #ececec;
+  }
+  .chip {
+    display: inline-block; padding: 3px 9px; border-radius: 3px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    border: 1px solid;
+  }
+  .section-name { font-size: 14px; font-weight: 700; }
+  .section-desc { font-size: 11.5px; color: #6a6a6a; margin-left: auto; }
+
+  .modules {
+    display: flex; flex-wrap: wrap; gap: 24px 28px;
+    padding: 18px 22px 22px;
+  }
+  .module { min-width: 170px; max-width: 220px; flex: 0 0 auto; }
+  .module-head {
+    font-size: 12px; font-weight: 600;
+    padding: 6px 10px; border-radius: 3px;
+    margin-bottom: 0; display: inline-block;
+  }
+  .leaf-list { position: relative; padding-left: 14px; margin-top: 6px; }
+  .leaf-list::before {
+    content: ""; position: absolute; left: 4px; top: 0; bottom: 8px;
+    width: 1.5px; background: #d4d3cc;
+  }
+  .leaf {
+    position: relative; padding: 4px 0 4px 14px; font-size: 11px;
+  }
+  .leaf::before {
+    content: ""; position: absolute; left: -10px; top: 11px;
+    width: 10px; height: 1.5px; background: #d4d3cc;
+  }
+  .leaf.bold { font-weight: 600; }
+  .leaf.muted { color: #8d8c87; font-style: italic; }
+  .leaf .sub { color: #8d8c87; font-style: italic; font-size: 10.5px; margin-left: 6px; }
+  .leaf.dynamic::after { content: " ›"; color: #b0afa8; }
+
+  /* Divider */
+  .divider {
+    text-align: center; font-size: 10.5px; color: #8d8c87; letter-spacing: 0.06em;
+    margin: 14px 0 14px;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: ""; display: inline-block; vertical-align: middle;
+    width: 30%; height: 1px;
+    background: repeating-linear-gradient(to right, #c9c8c1 0 4px, transparent 4px 8px);
+    margin: 0 12px;
+  }
+
+  /* Cross-flow panel */
+  .crossflow {
+    background: #fff; border: 1px solid #dddcd5; border-radius: 6px;
+    padding: 18px 22px;
+    margin: 22px 0 0;
+  }
+  .crossflow-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+  .crossflow-sub { font-size: 11.5px; color: #6a6a6a; margin: 0 0 14px; }
+  .flow-list { display: flex; flex-direction: column; gap: 10px; }
+  .flow {
+    display: flex; align-items: flex-start; gap: 12px;
+    border-left: 3px solid; padding: 6px 0 6px 12px;
+  }
+  .flow-name { font-weight: 600; min-width: 200px; font-size: 12px; }
+  .flow-steps { font-size: 11.5px; color: #4a4a4a; }
+  .arrow { color: #b0afa8; margin: 0 4px; }
+
+  /* Version footer */
+  .footer {
+    margin: 28px 0 0; padding: 12px 16px;
+    background: #fff; border: 1px solid #dddcd5; border-radius: 6px;
+    font-size: 11px; color: #6a6a6a;
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+
+  /* Color tokens — by access level */
+  /* Public — Teal */
+  .clr-public { background: #5dcaa5; }
+  .clr-public-fill { background: #e1f5ee; border: 1px solid #5dcaa5; color: #085041; }
+  .sec-public .accent { background: #5dcaa5; }
+  .sec-public .topbar { background: #5dcaa5; }
+  .sec-public .chip { background: #e1f5ee; border-color: #5dcaa5; color: #085041; }
+  .sec-public .module-head { background: #e1f5ee; color: #085041; }
+
+  /* Auth — Purple */
+  .clr-auth { background: #7f77dd; }
+  .sec-auth .accent { background: #7f77dd; }
+  .sec-auth .topbar { background: #7f77dd; }
+  .sec-auth .chip { background: #eeedfe; border-color: #7f77dd; color: #26215c; }
+  .sec-auth .module-head { background: #eeedfe; color: #26215c; }
+
+  /* Authenticated user — Blue */
+  .clr-user { background: #85b7eb; }
+  .sec-user .accent { background: #85b7eb; }
+  .sec-user .topbar { background: #85b7eb; }
+  .sec-user .chip { background: #e6f1fb; border-color: #85b7eb; color: #042c53; }
+  .sec-user .module-head { background: #e6f1fb; color: #042c53; }
+
+  /* Cross-cutting — Gray */
+  .clr-system { background: #b4b2a9; }
+  .sec-system .accent { background: #b4b2a9; }
+  .sec-system .topbar { background: #b4b2a9; }
+  .sec-system .chip { background: #f1efe8; border-color: #b4b2a9; color: #2c2c2a; }
+  .sec-system .module-head { background: #f1efe8; color: #2c2c2a; }
+
+  .flow-public { border-color: #5dcaa5; }
+  .flow-auth { border-color: #7f77dd; }
+  .flow-user { border-color: #85b7eb; }
+  .flow-system { border-color: #b4b2a9; }
+</style>
+</head>
+<body>
+
+<h1 class="doc-title">Amnistia Internacional Portugal — Site Map</h1>
+<p class="doc-subtitle">Estrutura de navegação · V2 · Alinhada com o documento <em>AMNISTIA INTERNACIONAL PORTUGAL — XD work V2</em></p>
+
+<div class="legend">
+  <span class="item"><span class="dot clr-public"></span> Público (sem login)</span>
+  <span class="item"><span class="dot clr-auth"></span> Autenticação e registo</span>
+  <span class="item"><span class="dot clr-user"></span> Área pessoal (utilizador autenticado)</span>
+  <span class="item"><span class="dot clr-system"></span> Páginas sistémicas / legais</span>
+  <span class="item legend-note">EADH = Educação para os Direitos Humanos · F2F / D2D / V2V = projetos de voluntariado · DH = Direitos Humanos</span>
+</div>
+
+<div class="root-card">
+  <div class="label">Entrada</div>
+  <div class="name">Homepage</div>
+  <div class="url">amnistia.pt</div>
+</div>
+<div class="vconn"></div>
+
+<!-- ====================== PÚBLICO ====================== -->
+<section class="section sec-public">
+  <div class="topbar"></div>
+  <div class="accent"></div>
+  <div class="section-head">
+    <span class="chip">Público</span>
+    <span class="section-name">Área pública</span>
+    <span class="section-desc">Acessível sem autenticação · 4 hubs principais + páginas transversais</span>
+  </div>
+  <div class="modules">
+
+    <div class="module">
+      <div class="module-head">Atualidade</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Hub Atualidade</div>
+        <div class="leaf">Notícias</div>
+        <div class="leaf muted dynamic">Notícia · detalhe</div>
+        <div class="leaf">Vitórias</div>
+        <div class="leaf muted dynamic">Vitória · detalhe</div>
+        <div class="leaf">Vozes Ativistas <span class="sub">(blog)</span></div>
+        <div class="leaf muted dynamic">Artigo · detalhe</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Direitos Humanos</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Hub Direitos Humanos</div>
+        <div class="leaf">O que são DH</div>
+        <div class="leaf">Declaração Universal dos DH</div>
+        <div class="leaf">Temáticas</div>
+        <div class="leaf muted dynamic">Temática · detalhe</div>
+        <div class="leaf">DH em Portugal</div>
+        <div class="leaf">Relatórios</div>
+        <div class="leaf muted dynamic">Relatório · detalhe</div>
+        <div class="leaf">Instituições</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Agir</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Hub Agir</div>
+        <div class="leaf">Petições e ações urgentes</div>
+        <div class="leaf muted dynamic">Petição · detalhe</div>
+        <div class="leaf muted dynamic">Ação urgente · detalhe</div>
+        <div class="leaf">Campanhas</div>
+        <div class="leaf muted dynamic">Campanha · detalhe</div>
+        <div class="leaf">Maratona de Cartas</div>
+        <div class="leaf muted dynamic">Caso da Maratona · detalhe</div>
+        <div class="leaf">Doar</div>
+        <div class="leaf">Tornar-se membro</div>
+        <div class="leaf">Voluntariado</div>
+        <div class="leaf muted dynamic">Projeto · detalhe (F2F / D2D / V2V)</div>
+        <div class="leaf">Eventos</div>
+        <div class="leaf muted dynamic">Evento · detalhe</div>
+        <div class="leaf">Parcerias</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">A organização</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Hub A organização</div>
+        <div class="leaf">Sobre</div>
+        <div class="leaf">Equipa</div>
+        <div class="leaf">Trabalhar na AIPT</div>
+        <div class="leaf muted dynamic">Vaga · detalhe</div>
+        <div class="leaf">Governança e transparência</div>
+        <div class="leaf">Educação para os DH (EADH)</div>
+        <div class="leaf">Imprensa</div>
+        <div class="leaf">Contactos</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Transversais</div>
+      <div class="leaf-list">
+        <div class="leaf">Pesquisa global · resultados</div>
+        <div class="leaf muted">Header — navegação</div>
+        <div class="leaf muted">Footer — navegação</div>
+        <div class="leaf muted">CTA flutuante "Doar"</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== AUTH ====================== -->
+<div class="divider">— — — fluxos de autenticação — — —</div>
+
+<section class="section sec-auth">
+  <div class="topbar"></div>
+  <div class="accent"></div>
+  <div class="section-head">
+    <span class="chip">Auth</span>
+    <span class="section-name">Autenticação e registo</span>
+    <span class="section-desc">Layout limpo, sem header / footer · entrada para a área pessoal</span>
+  </div>
+  <div class="modules">
+
+    <div class="module">
+      <div class="module-head">Entrada</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Login</div>
+        <div class="leaf">Registo</div>
+        <div class="leaf">Recuperar palavra-passe</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Pós-acção</div>
+      <div class="leaf-list">
+        <div class="leaf muted">Confirmação de email</div>
+        <div class="leaf muted">Redirecionamento → Dashboard</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== USER AREA ====================== -->
+<div class="divider">— — — área pessoal — utilizador autenticado — — —</div>
+
+<section class="section sec-user">
+  <div class="topbar"></div>
+  <div class="accent"></div>
+  <div class="section-head">
+    <span class="chip">Utilizador</span>
+    <span class="section-name">Área pessoal</span>
+    <span class="section-desc">Acesso após login · gestão de perfil, histórico e preferências</span>
+  </div>
+  <div class="modules">
+
+    <div class="module">
+      <div class="module-head">Dashboard</div>
+      <div class="leaf-list">
+        <div class="leaf bold">Visão geral</div>
+        <div class="leaf muted">Resumo de atividade</div>
+        <div class="leaf muted">Próximos eventos</div>
+        <div class="leaf muted">Petições pendentes</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Perfil</div>
+      <div class="leaf-list">
+        <div class="leaf">Dados pessoais</div>
+        <div class="leaf">Alterar palavra-passe</div>
+        <div class="leaf">Gestão de subscrição</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Percurso</div>
+      <div class="leaf-list">
+        <div class="leaf">Petições assinadas</div>
+        <div class="leaf">Ações urgentes</div>
+        <div class="leaf">Donativos</div>
+        <div class="leaf">Eventos participados</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Guardados</div>
+      <div class="leaf-list">
+        <div class="leaf">Notícias guardadas</div>
+        <div class="leaf">Recursos guardados</div>
+        <div class="leaf">Campanhas seguidas</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Preferências</div>
+      <div class="leaf-list">
+        <div class="leaf">Comunicações</div>
+        <div class="leaf">Temas de interesse</div>
+        <div class="leaf">Privacidade</div>
+        <div class="leaf">Exportar / eliminar conta</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== SISTÉMICAS ====================== -->
+<div class="divider">— — — páginas sistémicas e legais — — —</div>
+
+<section class="section sec-system">
+  <div class="topbar"></div>
+  <div class="accent"></div>
+  <div class="section-head">
+    <span class="chip">Sistema</span>
+    <span class="section-name">Páginas legais e utilitárias</span>
+    <span class="section-desc">Acessíveis via footer · sem hub próprio</span>
+  </div>
+  <div class="modules">
+
+    <div class="module">
+      <div class="module-head">Legal</div>
+      <div class="leaf-list">
+        <div class="leaf">Política de privacidade</div>
+        <div class="leaf">Política de cookies</div>
+        <div class="leaf">Termos de utilização</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head">Estado</div>
+      <div class="leaf-list">
+        <div class="leaf muted">404 — não encontrado</div>
+        <div class="leaf muted">500 — erro</div>
+        <div class="leaf muted">Confirmações pós-acção</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== CROSS-FLOWS ====================== -->
+<div class="crossflow">
+  <h2 class="crossflow-title">Fluxos transversais</h2>
+  <p class="crossflow-sub">Como módulos se ligam entre si — percursos típicos de utilizador.</p>
+
+  <div class="flow-list">
+
+    <div class="flow flow-public">
+      <div class="flow-name">Conversão por petição</div>
+      <div class="flow-steps">
+        Hub Atualidade <span class="arrow">→</span>
+        Notícia · detalhe <span class="arrow">→</span>
+        Petição (Agir) <span class="arrow">→</span>
+        Assinar <span class="arrow">→</span>
+        Confirmação + CTA "Tornar-se membro"
+      </div>
+    </div>
+
+    <div class="flow flow-public">
+      <div class="flow-name">Captação para voluntariado</div>
+      <div class="flow-steps">
+        Hub Agir <span class="arrow">→</span>
+        Voluntariado <span class="arrow">→</span>
+        Projeto · detalhe (F2F / D2D / V2V) <span class="arrow">→</span>
+        Candidatar-me <span class="arrow">→</span>
+        Contactos
+      </div>
+    </div>
+
+    <div class="flow flow-public">
+      <div class="flow-name">Educação institucional (EADH)</div>
+      <div class="flow-steps">
+        A organização <span class="arrow">→</span>
+        Educação para os DH <span class="arrow">→</span>
+        Programas / Recursos <span class="arrow">→</span>
+        Entrar em contacto (Contactos · assunto "Educação")
+      </div>
+    </div>
+
+    <div class="flow flow-auth">
+      <div class="flow-name">Registo → primeira ação</div>
+      <div class="flow-steps">
+        Registo <span class="arrow">→</span>
+        Confirmação email <span class="arrow">→</span>
+        Login <span class="arrow">→</span>
+        Dashboard <span class="arrow">→</span>
+        Sugestão de petições / eventos
+      </div>
+    </div>
+
+    <div class="flow flow-user">
+      <div class="flow-name">Histórico → re-engajamento</div>
+      <div class="flow-steps">
+        Dashboard <span class="arrow">→</span>
+        Percurso <span class="arrow">→</span>
+        Petição assinada <span class="arrow">→</span>
+        Campanha relacionada <span class="arrow">→</span>
+        Doar / Partilhar
+      </div>
+    </div>
+
+    <div class="flow flow-system">
+      <div class="flow-name">Pesquisa global</div>
+      <div class="flow-steps">
+        Header · pesquisa <span class="arrow">→</span>
+        Resultados <span class="arrow">→</span>
+        Filtro por tipo (notícia / petição / recurso / página) <span class="arrow">→</span>
+        Página de destino
+      </div>
+    </div>
+
+    <div class="flow flow-system">
+      <div class="flow-name">Imprensa / Comunicação</div>
+      <div class="flow-steps">
+        Contactos · imprensa <span class="arrow">→</span>
+        Conhecer · Imprensa <span class="arrow">→</span>
+        Press kits / Logótipos / Comunicados
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span><strong>aipt-sitemap-v2.html</strong> · V2 · 28 abr 2026</span>
+  <span>Para validação interna · alinhado com documento V2</span>
+  <span>48 rotas · 4 hubs públicos + área pessoal + auth + legal</span>
+</div>
+
+</body>
+</html>
